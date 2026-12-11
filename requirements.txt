@@ -1,0 +1,8 @@
+# Dependencias del modo LLM completo (Gemini + LangGraph + LangSmith).
+# El demo local y los 9 casos (src/p4_casos.py) NO las necesitan:
+# corren solo con la biblioteca estándar de Python.
+langgraph>=0.2,<1.0
+langchain-core>=0.3,<1.0
+langchain-google-genai>=2.0,<4.0
+langsmith>=0.1,<1.0
+python-dotenv>=1.0,<2.0

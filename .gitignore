@@ -1,0 +1,10 @@
+# Llaves y entorno local: nunca se suben al repositorio.
+.env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Registro local de consultas (se recrea en data/ al correr el programa)
+*.sqlite
