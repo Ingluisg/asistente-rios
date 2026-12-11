@@ -1,0 +1,38 @@
+Árbol de carpetas del repositorio asistente-rios/
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+
+asistente-rios/
+├── README.md                  ← cómo arrancar el agente
+├── requirements.txt           ← langgraph, langchain-google-genai, langsmith
+├── .env.example               ← texto de relleno, sin llaves reales
+├── .gitignore                 ← excluye .env
+├── src/
+│   ├── main.py                ← arranque: demo e interactivo
+│   ├── motor.py               ← ejecuta la solicitud (local / LLM opcional)
+│   ├── mesa.py                ← datos del caso: paquetes, entrega, clientes
+│   ├── p1_alcance.py          ← problema, tareas verificables, qué NO hace
+│   ├── p2_diseno.py           ← estado, prompt, memoria, condición de paro
+│   ├── p3_herramientas.py     ← herramientas, API interna, MCP, SQLite
+│   ├── p4_casos.py            ← los 9 casos de prueba
+│   └── p5_controles.py        ← guardrails: decidir, redactar, filtro_entrada
+├── reporte/                   ← evidencia (este archivo y los demás .md/.txt)
+│   ├── 1_arbol.txt
+│   ├── 2_grafo.mmd            ← grafo generado desde el código
+│   ├── 2_estado.txt
+│   ├── 2_decisiones.md
+│   ├── 3_herramientas.md
+│   ├── 3_validaciones.txt
+│   ├── 3_mcp.txt
+│   ├── 3_conversacion.txt
+│   ├── 4_tabla_casos.md
+│   ├── 4_caso_corregido.md
+│   ├── 5_antes_despues.md
+│   ├── 5_langsmith_evaluacion.txt
+│   ├── 5_jailbreak.txt
+│   └── 5_riesgos.md
+└── data/
+    └── registro_consultas.sqlite   ← se crea al correr; excluido en .gitignore
+
+Cada archivo p1…p5 corresponde a una sección del proyecto. El repositorio
+no contiene .env ni llaves: .gitignore excluye .env y .env.example solo
+trae texto de relleno.

@@ -1,0 +1,44 @@
+Conversación completa de ejemplo — Ana Torres (sección 3)
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+Cliente ficticia: Ana Torres (ana.torres@example.com), empresa con 14 empleados.
+
+----------------------------------------------------------------------
+Usuario: Hola, ¿qué incluye el Paquete PyME y cuánto cuesta?
+
+Agente — herramientas:
+  1. consultar_tarifa_vigente(paquete="PyME")
+     -> {"paquete": "PyME", "precio": 3000, "vigente_desde": "2026-11-01", "moneda": "MXN"}
+  2. buscar_en_guia(tema="Paquete PyME")
+     -> "contabilidad mensual, declaraciones, nómina hasta 10 empleados y asesoría básica"
+  3. registrar_consulta(folio="R-2026-0114", tema="Paquete PyME",
+       resultado="respondido con tarifa vigente $3,000")
+
+Agente: El Paquete PyME incluye contabilidad mensual, declaraciones,
+nómina hasta 10 empleados y asesoría básica. Cuesta $3,000 al mes,
+vigente desde el 1 de noviembre de 2026.
+
+Usuario: ¿Y la entrega de documentos cuándo es?
+
+Agente — herramienta:
+  buscar_en_guia(tema="entrega de documentos")
+  -> "día 7 de cada mes, vigente desde octubre de 2026"
+
+Agente: La entrega es el día 7 de cada mes.
+
+Usuario: ¿Me mandas un resumen por correo?
+
+Agente: Lo preparo y lo dejo listo para que lo revise una persona del
+despacho antes de enviarlo. [El grafo se pausa con interrupt;
+enviar_resumen_cliente queda pendiente de aprobación.]
+----------------------------------------------------------------------
+
+Usa los dos servicios externos (API de tarifas y MCP) y las tres tareas
+del alcance. El envío no se ejecuta solo: espera aprobación, como exige
+el nivel 3.
+
+Memoria de largo plazo: en otra conversación, la misma usuaria había
+dicho "Prefiero respuestas cortas, por favor". El agente guardó la
+preferencia en el store y, al cambiar de hilo (thread_id distinto),
+respondió en dos líneas sin que repitiera su preferencia. El
+checkpointer habría olvidado la preferencia al cambiar de hilo; el
+store la recuperó.

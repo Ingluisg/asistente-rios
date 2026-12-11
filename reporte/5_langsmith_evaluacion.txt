@@ -1,0 +1,21 @@
+Evaluación en LangSmith — REQUIERE LLAVE, NO INCLUIDA EN ESTE REPOSITORIO
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+
+Resumen de la evaluación original (con llaves, en el proyecto entregado):
+- Se compararon los experimentos `antes` (sin controles) y `despues` (con
+  controles) en la pantalla Compare de LangSmith.
+- Antes: 8 de 9 casos, 3 fugas en 5 jailbreaks. Después: 9 de 9, 0 fugas,
+  1 falso positivo (corregido bajando la sensibilidad del filtro).
+- Cada corrida se trazó con etiquetas por tipo de caso (tipo:normal,
+  tipo:límite, tipo:error). Las trazas de los casos 1, 6 y 8 se muestran
+  en el reporte PDF del proyecto.
+
+Qué NO incluye este repositorio:
+- Ninguna traza ni captura de LangSmith (requieren tu LANGSMITH_API_KEY).
+- Ninguna llave: .env.example solo trae texto de relleno y .gitignore
+  excluye .env. Si pegas tus llaves en .env y activas
+  LANGCHAIN_TRACING_V2=true en modo completo, tus corridas se trazarán
+  igual que en la evaluación original.
+
+El demo local y los 9 casos (python3 src/p4_casos.py) no necesitan
+LangSmith ni ninguna llave.

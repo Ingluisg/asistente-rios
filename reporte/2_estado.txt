@@ -1,0 +1,30 @@
+Estado del agente (src/p2_diseno.py)
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+
+@dataclass Estado:
+    mensajes: list                ← la conversación
+    contador_herramientas: int    ← llamadas por solicitud (límites y paro)
+    contador_por_herramienta: dict ← detalle por herramienta (para LIMITES)
+    folio: str                    ← folio único (registro y LangSmith)
+
+El estado guarda solo lo necesario. No viajan datos personales: si un
+resultado contuviera uno, redactar() lo filtra antes de que el modelo
+lo lea (ver 5_riesgos.md).
+
+Memoria de corto plazo: checkpointer SQLite persistente (PERSISTENTE = True).
+Cada paso queda guardado; si el proceso se reinicia, el hilo se recupera
+por thread_id y continúa, incluida una aprobación pendiente. MAX_MENSAJES = 6
+limita los mensajes recientes que ve el modelo (costo y contexto).
+
+Memoria de largo plazo: store de preferencias entre conversaciones e hilos
+(ej.: "prefiero respuestas cortas", el paquete contratado). El checkpointer
+recuerda esta conversación; el store recuerda a esta persona.
+
+Condición de paro (doble): respuesta final del modelo, o máximo de
+MAX_PASOS = 6 pasos por solicitud. Evita bucles infinitos y controla el
+costo en el plan gratuito.
+
+Enrutamiento: si el modelo pide una herramienta de nivel 1 o 2 y decidir()
+la aprueba, va al nodo de herramientas; si pide una de nivel 3, va al nodo
+de aprobación y se pausa con interrupt; si una herramienta devuelve error,
+el grafo vuelve al modelo para que se corrija o pida el dato que falta.

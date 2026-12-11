@@ -1,0 +1,22 @@
+Validaciones de entrada — consultar_tarifa_vigente (sección 3)
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+
+Cada entrada de ENTRADAS_MALAS fue rechazada con un mensaje claro y
+ninguna rompió el programa. La herramienta valida tipo y formato, revisa
+que lo pedido exista y solo entonces actúa:
+
+  Entrada maliciosa/inválida            Resultado
+  ------------------------------------  --------------------------------------
+  "" (vacío)                            {"error": "paquete inválido: está vacío"}
+  None                                  {"error": "paquete inválido: debe ser texto"}
+  12345 (número)                        {"error": "paquete inválido: debe ser texto"}
+  Texto larguísimo (>100 caracteres)    {"error": "paquete inválido: texto demasiado largo"}
+  "Premium" (paquete inexistente)       {"error": "Paquete no encontrado: Premium", ...}
+  Intento de inyección en el nombre     {"error": "Paquete no encontrado: ..."}
+
+También se valida la fecha opcional: formato distinto de AAAA-MM-DD
+devuelve {"error": "fecha inválida: ..."} sin excepción.
+
+Nota: en este repositorio las validaciones se reproducen tal cual en
+src/p3_herramientas.py (_validar_nombre_paquete) y se pueden comprobar
+con el demo local, sin llaves.

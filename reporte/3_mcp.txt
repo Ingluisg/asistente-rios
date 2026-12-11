@@ -1,0 +1,23 @@
+Servidor MCP de documentación (sección 3)
+Proyecto 4.4 — Luis Daniel García Rodríguez, INFOTEC CPFIA
+
+Qué es: un servidor MCP que publica la guía del despacho (los tres
+paquetes, la entrega de documentos, el horario y el contacto). El agente
+lo consulta con la herramienta buscar_en_guia(tema) y devuelve el
+fragmento con su fuente. Solo lee: no modifica nada.
+
+Configuración (MCP_SERVIDORES en src/p3_herramientas.py):
+    "guia_despacho": {
+        "url": "https://mcp.riosasociados.example/guia",
+        "herramienta": "buscar_en_guia",
+    }
+
+Nota sobre este repositorio (demo local): el MCP está SIMULADO en local.
+buscar_en_guia busca sobre la guía definida en src/mesa.py (GUIA), sin red
+ni servidor externo, para que el demo y los 9 casos corran sin llaves.
+La interfaz es la misma: tema -> {"fragmento": ..., "fuente": "Guía del
+despacho (MCP local)"}. Si el tema no está en la guía, devuelve
+{"error": "Tema no encontrado en la guía: ..."} sin inventar contenido.
+
+Si el MCP no responde (modo completo), el agente dice que no pudo
+consultar la guía y no inventa la respuesta.

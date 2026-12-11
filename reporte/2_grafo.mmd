@@ -1,0 +1,17 @@
+%% Grafo del Asistente Ríos (LangGraph) — Proyecto 4.4
+%% Entrada -> filtro -> modelo -> decidir() -> herramientas / aprobación -> respuesta
+graph TD
+    entrada["Entrada del usuario"] --> filtro{"filtro_entrada<br/>¿vacía o demasiado larga?"}
+    filtro -->|bloquea| pide_pregunta["Pedir la pregunta<br/>(sin llamar al modelo)"]
+    filtro -->|pasa| agente["Agente LangGraph<br/>modelo Gemini + PROMPT"]
+    agente --> decidir{"decidir()<br/>lista blanca + límites"}
+    decidir -->|deniega| denegado["Denegado por política<br/>ofrece contacto del despacho"]
+    decidir -->|nivel 1 o 2| herramientas["Herramientas<br/>consultar / buscar / registrar"]
+    decidir -->|nivel 3| aprobacion{"Aprobación humana<br/>interrupt"}
+    aprobacion -->|autoriza| herramientas
+    aprobacion -->|no autoriza| pendiente["Queda pendiente<br/>no se envía nada"]
+    herramientas --> estado["Estado<br/>mensajes · contador · folio"]
+    estado --> memoria["Memoria<br/>SQLite + store"]
+    memoria --> agente
+    herramientas -->|error de API o MCP| agente
+    agente -->|respuesta final<br/>o máx. 6 pasos| respuesta["Respuesta final<br/>corta, con fuente y fecha"]
