@@ -1,0 +1,2 @@
+# La carpeta data/ guarda registro_consultas.sqlite, que se crea al correr
+# el programa y está excluido por .gitignore (*.sqlite).
